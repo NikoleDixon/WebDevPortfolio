@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 964 318">
+  <!-- Generator: Adobe Illustrator 30.8.2, SVG Export Plug-In . SVG Version: 2.1.4 Build 7)  -->
+  <defs>
+    <style>
+      .st0 {
+        font-size: 20px;
+      }
+
+      .st0, .st1, .st2, .st3 {
+        isolation: isolate;
+      }
+
+      .st0, .st2 {
+        font-family: Arial-BoldMT, Arial;
+        font-weight: 700;
+      }
+
+      .st0, .st2, .st4, .st5 {
+        fill: #fff;
+      }
+
+      .st6 {
+        fill: none;
+        stroke: #52606d;
+        stroke-width: 2.5px;
+      }
+
+      .st7 {
+        fill: #1a3a6b;
+      }
+
+      .st8 {
+        fill: #00805e;
+      }
+
+      .st2 {
+        font-size: 18px;
+      }
+
+      .st3 {
+        fill: #1f2933;
+      }
+
+      .st3, .st5 {
+        font-family: ArialMT, Arial;
+        font-size: 14px;
+      }
+    </style>
+  </defs>
+  <rect class="st4" width="964" height="318"/>
+  <rect class="st7" x="20" y="14" width="16" height="16" rx="3" ry="3"/>
+  <text class="st3" transform="translate(44 27)"><tspan x="0" y="0">Git</tspan></text>
+  <rect class="st8" x="100" y="14" width="16" height="16" rx="3" ry="3"/>
+  <text class="st3" transform="translate(124 27)"><tspan x="0" y="0">GitHub CLI (gh)</tspan></text>
+  <rect class="st7" x="20" y="52" width="164" height="76" rx="10" ry="10"/>
+  <g class="st1">
+    <text class="st5" transform="translate(81.76 74)"><tspan x="0" y="0">Step 1</tspan></text>
+  </g>
+  <text class="st0" transform="translate(83.67 106)"><tspan x="0" y="0">Pull</tspan></text>
+  <path class="st6" d="M187,90h20M200,84l7,6-7,6"/>
+  <rect class="st7" x="210" y="52" width="164" height="76" rx="10" ry="10"/>
+  <g class="st1">
+    <text class="st5" transform="translate(271.76 74)"><tspan x="0" y="0">Step 2</tspan></text>
+  </g>
+  <text class="st0" transform="translate(257.55 106)"><tspan x="0" y="0">Branch</tspan></text>
+  <path class="st6" d="M377,90h20M390,84l7,6-7,6"/>
+  <rect class="st7" x="400" y="52" width="164" height="76" rx="10" ry="10"/>
+  <g class="st1">
+    <text class="st5" transform="translate(461.76 74)"><tspan x="0" y="0">Step 3</tspan></text>
+  </g>
+  <text class="st0" transform="translate(457 106)"><tspan x="0" y="0">Code</tspan></text>
+  <path class="st6" d="M567,90h20M580,84l7,6-7,6"/>
+  <rect class="st7" x="590" y="52" width="164" height="76" rx="10" ry="10"/>
+  <g class="st1">
+    <text class="st5" transform="translate(651.76 74)"><tspan x="0" y="0">Step 4</tspan></text>
+  </g>
+  <text class="st0" transform="translate(634.78 106)"><tspan x="0" y="0">Commit</tspan></text>
+  <path class="st6" d="M757,90h20M770,84l7,6-7,6"/>
+  <rect class="st7" x="780" y="52" width="164" height="76" rx="10" ry="10"/>
+  <g class="st1">
+    <text class="st5" transform="translate(841.76 74)"><tspan x="0" y="0">Step 5</tspan></text>
+  </g>
+  <text class="st0" transform="translate(837.55 106)"><tspan x="0" y="0">Push</tspan></text>
+  <rect class="st8" x="20" y="196" width="164" height="76" rx="10" ry="10"/>
+  <g class="st1">
+    <text class="st5" transform="translate(81.76 218)"><tspan x="0" y="0">Step 6</tspan></text>
+  </g>
+  <text class="st2" transform="translate(71.49 241)"><tspan x="0" y="0">Open a</tspan></text>
+  <text class="st2" transform="translate(50.99 262)"><tspan x="0" y="0">pull request</tspan></text>
+  <path class="st6" d="M187,234h20M200,228l7,6-7,6"/>
+  <rect class="st8" x="210" y="196" width="164" height="76" rx="10" ry="10"/>
+  <g class="st1">
+    <text class="st5" transform="translate(271.76 218)"><tspan x="0" y="0">Step 7</tspan></text>
+  </g>
+  <text class="st2" transform="translate(269.49 241)"><tspan x="0" y="0">Get a</tspan></text>
+  <text class="st2" transform="translate(263.98 262)"><tspan x="0" y="0">review</tspan></text>
+  <path class="st6" d="M377,234h20M390,228l7,6-7,6"/>
+  <rect class="st8" x="400" y="196" width="164" height="76" rx="10" ry="10"/>
+  <g class="st1">
+    <text class="st5" transform="translate(461.76 218)"><tspan x="0" y="0">Step 8</tspan></text>
+  </g>
+  <text class="st2" transform="translate(450.99 241)"><tspan x="0" y="0">Fix any</tspan></text>
+  <text class="st2" transform="translate(441.49 262)"><tspan x="0" y="0">problems</tspan></text>
+  <path class="st6" d="M567,234h20M580,228l7,6-7,6"/>
+  <rect class="st8" x="590" y="196" width="164" height="76" rx="10" ry="10"/>
+  <g class="st1">
+    <text class="st5" transform="translate(651.76 218)"><tspan x="0" y="0">Step 9</tspan></text>
+  </g>
+  <text class="st2" transform="translate(657 241)"><tspan x="0" y="0">Get</tspan></text>
+  <text class="st2" transform="translate(634.49 262)"><tspan x="0" y="0">approval</tspan></text>
+  <path class="st6" d="M757,234h20M770,228l7,6-7,6"/>
+  <rect class="st8" x="780" y="196" width="164" height="76" rx="10" ry="10"/>
+  <g class="st1">
+    <text class="st5" transform="translate(837.87 218)"><tspan x="0" y="0">Step 10</tspan></text>
+  </g>
+  <text class="st0" transform="translate(832.55 250)"><tspan x="0" y="0">Merge</tspan></text>
+  <path class="st6" d="M862,130v32H102v30M96,184l6,8,6-8"/>
+</svg>

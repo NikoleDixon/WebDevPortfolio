@@ -1,0 +1,228 @@
+<!--
+LAB 3 FIXES
+1. Problem: No language is specified.
+Fix: Added lang="en" to html
+2. Problem: Title was not descriptive.
+Fix: changed the title from "Page" to "Eastside Readers Book Club" 
+3. Problem: The header is using div not header
+Fix: changed header <div> to "<header>" 
+4. Problem: The nav is using div not nav
+Fix: changed nav <div> to "<nav>"
+5. Problem: The content is using div not main
+Fix: changed content <div> to "<main>"
+6. Problem: The footer is using div not footer
+Fix: changed footer<div> to "<footer>"
+7. Problem: headings not in correct order
+Fix: changed h4 to h2 in the HTML and CSS 
+8. Problem: no alt text for logo image and it is too small
+Fix: added alt="Eastside Readers" and increased the size of the logo to 100px
+9. Problem: no caption for the table
+Fix: added <caption>Meeting schedule containing date, book, author, and host</caption>
+10. Problem: Header row of the table are not true table headers
+Fix: changed all header items to be <th> instead of <td>
+11. Problem: table header row had <b> for bolding the text instead of the CSS and missing a scope
+Fix: removed <b> from table header row and added scope="col"
+12. Problem: form second input was type text instead of email
+Fix: changed the type to email
+13. Problem: Form button is a div and not a button
+Fix: changed content <div> to "<button>" 
+14. Problem: all book cover images missing alt text
+Fix: added all text for each book
+	alt="Book cover of Project Hail Mary"
+	alt="Book cover of Braiding Sweetgrass">
+	alt="Book cover of The Remains of the Day"
+15. Problem: each card for the books only says "read more"
+Fix: updated the link name to be
+	Read more about Project Hail Mary
+	Read more about Braiding Sweetgrass
+	Read more about The Remains of the Day
+16. Problem: all books went to the same link (redundent link)
+Fix: updated the links to go to each book respectively
+17. Problem: there is no link to the club rules
+Fix: until we have the link I have commented this out and change the link to be linked on club rules
+	<a href="#">Click here to learn about our club rules.</a>.
+18. Problem: missing form labels for the name and email input fields
+Fix: adjusted the form to include labels and linking the label to the input, included class for easier CSS
+19. Problem: using placeholders
+Fix: removed placeholders so that it is not confused as text already entered in.
+20. Problem: form not linked
+Fix: added a method and action (link pending) to form
+21. Problem: joining the book club had limited text
+Fix: Changed the button to "Join the Reading Club"
+22. Problem: low contrast for the Join the Reading Club button
+Fix:  changed the color to a darker orange #943B00
+23. Problem: Problem: low contrast for the footer
+Fix: changed the text color to be a darker gray #484541
+24. Problem: Focus was removed
+Fix: focus added for a, button, and input and added in a different focus color for when the focus is on a dark background
+25. Problem: ability to skip to main content
+Fix: added <a class="skip-link" href="#main">Skip to main content</a> and gave the main the same id
+26. Problem: header is not sticky
+Fix: updated header positioning and background color and added main scroll-margin-top
+27. Problem: Join the Reading Club button missing type
+Fix: added type="submit"
+28. Problem: skip link text had low contrast on its blue background
+Fix: changed the skip link text color to #faf7f2
+29. Problem: table header cells (th) were not styled like the other cells
+Fix: changed the CSS rule from td to th, td so headers get the same padding, border, and alignment
+30. Problem: adding labels put the inputs inside divs, so the form layout broke
+Fix: moved the flex sizing to .info, stacked each label above its input, and set input to width: 100%
+31. Problem: main might not receive focus after using the skip link
+Fix: added tabindex="-1" to the main element
+32. Problem: buttom for the Reading Club was to high
+Fix: added in align-self: flex-end to .btn
+33. Problem: header content stretched to the edges of the screen and the logo image had blank space on its left side
+Fix: wrapped the header content in a div with class header-inner to match .content, and added a negative margin-left to .logo so the logo text lines up with the page heading
+-->
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eastside Readers Book Club</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="header">
+      <div class="header-inner">
+        <img
+          src="https://placehold.co/160x60/2d3a4a/ffffff?text=Eastside+Readers"
+          class="logo"
+          alt="Eastside Readers"
+        />
+        <nav class="nav">
+          <a href="#schedule">Schedule</a>
+          <a href="#books">This Season</a>
+          <a href="#join">Join</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="content" id="main" tabindex="-1">
+      <a class="back-link" href="../../index.html">◀ Back to my portfolio</a>
+      <h1>Eastside Readers Book Club</h1>
+      <p class="intro">
+        We are a friendly group of readers who meet once a month at the
+        Crossroads Library to talk about a book, drink too much coffee, and
+        argue about endings. Everyone is welcome, whether you read fifty books a
+        year or two.
+      </p>
+
+      <h2 id="schedule">Fall Meeting Schedule</h2>
+      <table>
+        <caption>
+          Meeting schedule containing date, book, author, and host
+        </caption>
+        <tr>
+          <th scope="col">Date</th>
+          <th scope="col">Book</th>
+          <th scope="col">Author</th>
+          <th scope="col">Host</th>
+        </tr>
+        <tr>
+          <td>Sept 17</td>
+          <td>The Remains of the Day</td>
+          <td>Kazuo Ishiguro</td>
+          <td>Maria</td>
+        </tr>
+        <tr>
+          <td>Oct 15</td>
+          <td>Braiding Sweetgrass</td>
+          <td>Robin Wall Kimmerer</td>
+          <td>Devon</td>
+        </tr>
+        <tr>
+          <td>Nov 19</td>
+          <td>Project Hail Mary</td>
+          <td>Andy Weir</td>
+          <td>Priya</td>
+        </tr>
+        <tr>
+          <td>Dec 17</td>
+          <td>A Christmas Memory</td>
+          <td>Truman Capote</td>
+          <td>Sam</td>
+        </tr>
+      </table>
+
+      <h2 id="books">This Season's Picks</h2>
+      <div class="cards">
+        <div class="card">
+          <img
+            src="https://placehold.co/300x180/c9b79c/2d3a4a?text=Book+Cover"
+            alt="Book cover of Project Hail Mary"
+          />
+          <div class="card-title">Project Hail Mary</div>
+          <p>
+            A lone astronaut wakes up with no memory and one job: save the
+            Earth. Funny, fast, and surprisingly moving.
+          </p>
+          <a href="https://www.goodreads.com/book/show/54493401?ref=s_s"
+            >Read more about Project Hail Mary</a
+          >
+        </div>
+        <div class="card">
+          <img
+            src="https://placehold.co/300x180/9cb5c9/2d3a4a?text=Book+Cover"
+            alt="Book cover of Braiding Sweetgrass"
+          />
+          <div class="card-title">Braiding Sweetgrass</div>
+          <p>
+            A botanist and member of the Citizen Potawatomi Nation writes about
+            plants, science, and gratitude.
+          </p>
+          <a href="https://www.goodreads.com/book/show/17465709?ref=s_s"
+            >Read more about Braiding Sweetgrass</a
+          >
+        </div>
+        <div class="card">
+          <img
+            src="https://placehold.co/300x180/b9c99c/2d3a4a?text=Book+Cover"
+            alt="Book cover of The Remains of the Day"
+          />
+          <div class="card-title">The Remains of the Day</div>
+          <p>
+            An English butler takes a road trip and slowly realizes what his
+            loyalty has cost him.
+          </p>
+          <a href="https://www.goodreads.com/book/show/28921?ref=s_s"
+            >Read more about The Remains of the Day</a
+          >
+        </div>
+      </div>
+
+      <h2 id="join">Join the Club</h2>
+      <p>
+        Sign up and we'll email you the next book and meeting details.
+        <!-- <a href="#">Click here to learn about our club rules.</a>. -->
+      </p>
+
+      <form method="post" action="#">
+        <div class="info">
+          <label for="name">Name:</label>
+          <input type="text" name="name" id="name" />
+        </div>
+        <div class="info">
+          <label for="email">Email:</label>
+          <input type="email" name="email" id="email" />
+        </div>
+        <button
+          class="btn"
+          type="submit"
+          onclick="alert('Thanks for joining!')"
+        >
+          Join the Reading Club
+        </button>
+      </form>
+    </main>
+
+    <footer class="footer">
+      <p class="note">
+        Meetings are held the third Thursday of every month, 6:30 to 8:00 PM, in
+        Room 2 at the Crossroads Library. Parking is free after 6 PM.
+      </p>
+    </footer>
+  </body>
+</html>

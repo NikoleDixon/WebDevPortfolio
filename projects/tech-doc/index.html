@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A beginner guide to the GitHub CLI and Website for team workflow. Learn the ten steps from pull to merge, with simple commands and fixes for common errors."
+    />
+    <title>Git and GitHub CLI/Website Workflow for Beginners</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <a class="back-link" href="../../index.html">◀ Back to my portfolio</a>
+      <h1>Git &amp; GitHub CLI/Website Workflow for Beginners</h1>
+    </header>
+
+    <div class="layout">
+      <nav class="site-nav" aria-label="Page sections">
+        <input
+          type="checkbox"
+          id="menu-toggle"
+          class="menu-toggle"
+          aria-label="Show or hide the page menu"
+        />
+        <label for="menu-toggle" class="menu-button"
+          ><span class="bars"></span
+        ></label>
+        <ul>
+          <li><a href="#introduction">Introduction</a></li>
+          <li>
+            <details>
+              <summary>Before you start</summary>
+              <ul class="subnav">
+                <li><a href="#before-you-start">Overview</a></li>
+                <li><a href="#setup">Set up your tools</a></li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary>How it works</summary>
+              <ul class="subnav">
+                <li><a href="#how-it-works">Overview</a></li>
+                <li><a href="#process-overview">Process overview</a></li>
+                <li><a href="#step-1">Step 1: Pull</a></li>
+                <li><a href="#step-2">Step 2: Branch</a></li>
+                <li><a href="#step-3">Step 3: Code</a></li>
+                <li><a href="#step-4">Step 4: Commit</a></li>
+                <li><a href="#step-5">Step 5: Push</a></li>
+                <li><a href="#step-6">Step 6: Open a Pull Request</a></li>
+                <li><a href="#step-7">Step 7: Get a review</a></li>
+                <li><a href="#step-8">Step 8: Fix any problems</a></li>
+                <li><a href="#step-9">Step 9: Get approval</a></li>
+                <li><a href="#step-10">Step 10: Merge</a></li>
+                <li><a href="#troubleshooting">Troubleshooting</a></li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary>Pros and Cons</summary>
+              <ul class="subnav">
+                <li><a href="#pros-and-cons">Overview</a></li>
+                <li><a href="#other-ways">Other ways to do it</a></li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary>Resources and tips</summary>
+              <ul class="subnav">
+                <li><a href="#resources-and-tips">Overview</a></li>
+                <li><a href="#helpful-websites">Helpful websites</a></li>
+                <li><a href="#tips">Tips for a classmate</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </nav>
+
+      <main id="main">
+        <!-- Introduction -->
+        <section id="introduction">
+          <h2>Introduction</h2>
+          <p>
+            Many new software development students struggle to understand how
+            GitHub works. It is hard to know which commands to run, when to run
+            them, and why the order matters. Running a step too early or
+            skipping one can cause confusing errors, and those errors can make
+            the whole tool feel harder than it is.
+          </p>
+          <p>
+            This documentation covers the parts of <code>git</code>, GitHub
+            Website and the GitHub CLI that students find most frustrating. It
+            follows one simple team workflow from start to finish.
+          </p>
+          <p>
+            The goal is to give you an easy way to remember the order, so you
+            can work with more confidence. You do not need any experience with
+            the GitHub CLI to follow along. Learning the order helps you work
+            with other people, avoid broken code, and feel more confident on a
+            real project.
+          </p>
+          <figure>
+            <img
+              src="images/workflow-steps-horizontal.svg"
+              alt="The process for the git/github cli: pull, branch, code, commit, push, open a Pull Request (PR), get a review, fix any problems, get approval, and merge. Steps one to five are blue for Git. Steps six to ten are green for the GitHub CLI and Website."
+            />
+            <figcaption>
+              Figure 1: The ten step workflow. Steps 1 to 5 use Git. Steps 6 to
+              10 use the GitHub CLI and Website.
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- Before you start -->
+        <section id="before-you-start">
+          <h2>Before you start</h2>
+          <p>
+            You do not need any experience with the GitHub CLI. These are the
+            skills that will help you most:
+          </p>
+          <ul>
+            <li>
+              <strong>Visual Studio Code.</strong> Download it here:
+              <a href="https://code.visualstudio.com/download"
+                >VS Code download</a
+              >. After you install it, open it and click Terminal in the main
+              menu, then New Terminal. A box opens inside VS Code where you can
+              type commands. This is where all of the Git commands go.
+            </li>
+            <li>
+              <strong>Basic terminal use.</strong> You can open a terminal and
+              move between folders with <code>cd</code>.
+            </li>
+            <li>
+              <strong>Basic Git ideas.</strong> You know what a repository, a
+              commit, and a branch are.
+            </li>
+            <li>
+              <strong>A code editor.</strong> You can open a project in an
+              editor like Visual Studio Code and save files.
+            </li>
+            <li>
+              <strong>A GitHub account.</strong> You can sign in to GitHub and
+              create a repository.
+            </li>
+            <li>
+              <strong>Reading error messages.</strong> You are willing to read
+              an error slowly, because it often says how to fix the problem.
+            </li>
+          </ul>
+
+          <p>
+            If you are missing one of these, the setup steps are below and they
+            will walk you through it.
+          </p>
+
+          <h3 id="setup">Set up your tools</h3>
+          <p>
+            First you set up your tools one time. Then you repeat the ten step
+            workflow for every task. Type the commands in your terminal. In
+            Visual Studio Code, open it with Terminal, then New Terminal.
+          </p>
+
+          <h4>1. Create a GitHub account</h4>
+          <p>
+            Sign up for a free account at
+            <a href="https://github.com/">github.com</a>.
+          </p>
+
+          <h4>2. Install Git</h4>
+          <p>
+            Git tracks your changes. The GitHub CLI does not include it. First
+            check if you already have it:
+          </p>
+          <pre><code>git --version</code></pre>
+          <p>
+            If you see a version number, skip ahead. If you see "command not
+            found", install Git:
+          </p>
+          <ul>
+            <li>
+              <strong>Windows:</strong> download the installer from
+              <a href="https://git-scm.com/downloads">git-scm.com</a> and run
+              it. The default choices are fine.
+            </li>
+            <li>
+              <strong>macOS:</strong> macOS offers to install Git when you run
+              <code>git --version</code>. Or run
+              <code>brew install git</code> if you use Homebrew.
+            </li>
+            <li>
+              <strong>Linux (Ubuntu or Debian):</strong> run
+              <code>sudo apt install git</code>.
+            </li>
+          </ul>
+
+          <h4>3. Tell Git who you are</h4>
+          <p>
+            Git puts your name and email on every commit. Replace the example
+            text with your own:
+          </p>
+          <pre><code>git config --global user.name "Your Name"
+git config --global user.email "YOUR_EMAIL_ADDRESS"</code></pre>
+          <p>
+            Use the same email as your GitHub account. To see your settings, run
+            <code>git config --global --list</code>.
+          </p>
+
+          <h4>4. Create a repository</h4>
+          <p>
+            On GitHub, click the + button at the top right and choose New
+            repository. Type a name, choose Public or Private, and click Create
+            repository. The page address looks like this:
+          </p>
+          <pre><code>https://github.com/your-username/your-repository</code></pre>
+
+          <h4>5. Clone the repository</h4>
+          <p>
+            Cloning downloads a copy of the repository to your computer. Move to
+            a folder you will remember, then clone. Copy the URL from the green
+            Code button on your repository page. The URL changes for every
+            project.
+          </p>
+          <pre><code>cd Documents/projects
+git clone https://github.com/your-username/your-repository.git
+cd your-repository</code></pre>
+
+          <h4>6. Install the GitHub CLI</h4>
+          <p>Pick your computer type and run the command.</p>
+          <p class="label">
+            <strong>Windows</strong> (close and reopen your terminal after it
+            finishes)
+          </p>
+          <pre><code>winget install --id GitHub.cli</code></pre>
+          <p class="label"><strong>macOS</strong> (needs Homebrew)</p>
+          <pre><code>brew install gh</code></pre>
+          <p class="label">
+            <strong>Linux (Ubuntu, Debian, Raspberry Pi OS)</strong>
+          </p>
+          <pre><code>curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | sudo tee /etc/apt/sources.list.d/github-cli.list &gt; /dev/null
+sudo apt update
+sudo apt install gh</code></pre>
+          <p>
+            Other Linux systems use different commands. See the
+            <a href="https://github.com/cli/cli#installation"
+              >official install page</a
+            >. Then check that it works:
+          </p>
+          <pre><code>gh --version</code></pre>
+
+          <h4>7. Log in to GitHub</h4>
+          <p>Run this one time and follow the questions on the screen:</p>
+          <pre><code>gh auth login</code></pre>
+          <ul>
+            <li>Choose <strong>GitHub.com</strong> for the account.</li>
+            <li>
+              Choose <strong>HTTPS</strong> for the protocol. It is the easiest
+              for beginners.
+            </li>
+            <li>
+              Choose to log in with your web browser. Copy the one time code
+              from the terminal, press Enter, and paste the code into the page
+              that opens.
+            </li>
+          </ul>
+          <p>Check that you are logged in with <code>gh auth status</code>.</p>
+        </section>
+
+        <!-- How it works -->
+        <section id="how-it-works">
+          <h2>How it works</h2>
+          <p>
+            The example branch name is <code>feature-login</code> and the
+            example Pull Request number is <code>56</code>. Images are based on
+            several different real Pull Requests. Use your own names and
+            numbers. Steps 1 to 5 use Git. Steps 6 to 10 can be done on the
+            GitHub website or with the GitHub CLI. This page shows the website
+            steps.
+          </p>
+
+          <h3 id="process-overview">High level process overview</h3>
+          <p>When you are working on code:</p>
+          <pre><code class="indent">pull > branch > code > commit > push > </code></pre>
+          <p>When your work is ready to be reviewed and approved:</p>
+          <pre><code class="indent">open a pull request > get a review > fix any problems > get approval > </code></pre>
+          <p>When you and your team's code is ready for production:</p>
+          <pre><code class="indent">merge</code></pre>
+
+          <!-- Step 1: Pull -->
+          <h3 id="step-1">Step 1: Pull</h3>
+          <p>
+            Get the newest code before you start, so your work begins from the
+            latest version.
+          </p>
+          <pre><code>git switch main 
+git pull</code></pre>
+          <ul>
+            <li>
+              <code>switch</code> moves you to another branch. Here it moves you
+              to <code>main</code>.
+            </li>
+            <li>
+              <code>pull</code> downloads new changes from GitHub and adds them
+              to your local copy.
+            </li>
+          </ul>
+
+          <!-- Step 2: Branch -->
+          <h3 id="step-2">Step 2: Branch</h3>
+          <p>
+            Make a new branch. This will be your own safe space to work. Your
+            changes will not touch <code>main</code> until you merge.
+          </p>
+          <pre><code>git switch -c feature-login</code></pre>
+          <ul>
+            <li>
+              <code>-c</code> means create. It makes the branch first, then
+              moves to it.
+            </li>
+            <li>
+              <code>feature-login</code> is the branch name. Use a short name
+              that describes the work. In this case we are creating a feature
+              that lets a user log in.
+            </li>
+          </ul>
+          <p>
+            To see all your branches, run <code>git branch</code>. The one with
+            a star is the branch you are on.
+          </p>
+
+          <!-- Step 3: Code -->
+          <h3 id="step-3">Step 3: Code</h3>
+          <p>
+            Write your code in your editor. These commands help you check your
+            work as you go.
+          </p>
+          <pre><code>git status
+git diff</code></pre>
+          <ul>
+            <li><code>status</code> lists the files you changed.</li>
+            <li><code>diff</code> shows exactly which lines changed.</li>
+          </ul>
+
+          <!-- Step 4: Commit -->
+          <h3 id="step-4">Step 4: Commit</h3>
+          <p>
+            A commit saves a snapshot of your work. It takes two commands: first
+            choose what to save, then save it. You can have multiple commits
+            under one branch that build on each other. They should all focus on
+            one task.
+          </p>
+          <p class="important">
+            <strong>Important: </strong>run <code>git switch develop</code> and
+            then <code>git pull --ff-only</code> before creating a branch, and
+            run <code>git log --oneline origin/develop..HEAD</code> before
+            opening a PR. This shows exactly which commits the PR will include.
+            Make sure only the commits that should be there are listed. If there
+            are more than you expect, you may need to adjust your code first.
+            Ask for help if needed.
+          </p>
+          <pre><code>git add .
+git commit -m "Feature: Add login form"</code></pre>
+          <ul>
+            <li>
+              <code>add</code> stages your changes, which means it marks them to
+              be saved. The <code>.</code> means everything in the current
+              folder. You can use a file name instead, like
+              <code>git add index.html</code>.
+            </li>
+            <li><code>commit</code> saves the staged changes.</li>
+            <li>
+              <code>-m</code> lets you type the message right in the command.
+              Say what you changed, so your team can understand it later.
+              Different teams have different rules for naming commits. In this
+              case we added "Feature:" so that others know what type of change
+              it is. Commits can use other prefixes such as Doc:, Fix:, and UI:.
+            </li>
+          </ul>
+
+          <!-- Step 5: Push -->
+          <h3 id="step-5">Step 5: Push</h3>
+          <p>Send your branch to GitHub so other people can see it.</p>
+          <pre><code>git push -u origin feature-login</code></pre>
+          <ul>
+            <li><code>push</code> uploads your commits to GitHub.</li>
+            <li>
+              <code>-u</code> links your local branch to the one on GitHub.
+              After this, you can type just <code>git push</code>.
+            </li>
+            <li>
+              <code>origin</code> is the usual name for your GitHub copy of the
+              project.
+            </li>
+          </ul>
+          <p class="note">
+            <strong>Note:</strong> Many teams protect the
+            <code>main</code> branch, so GitHub does not let you push to it
+            directly. Run <code>git branch</code> to check that you are not on
+            <code>main</code> before you push. There could be other restrictions
+            for the team that you are on so make sure you understand those
+            before you do this step.
+          </p>
+
+          <!-- Step 6: Open a Pull Request (PR) -->
+          <h3 id="step-6">Step 6: Open a Pull Request (PR)</h3>
+          <p>
+            A Pull Request asks your team to look at your changes and add them
+            to <code>main</code> as guided by the rules set up by the team.
+          </p>
+          <p>
+            You can do this step on github.com or in the terminal with the
+            GitHub CLI. This page only covers the GitHub website for now. For
+            beginners, the website might be easier. To use the terminal, see the
+            GitHub CLI manual for <code>gh pr</code> in Resources and tips.
+          </p>
+          <p class="note">
+            <strong>Note:</strong> The branch needs at least one new commit.
+          </p>
+          <h4>On the GitHub website</h4>
+          <ol>
+            <li>
+              Open your repository on
+              <a href="https://github.com/">github.com</a>.
+            </li>
+            <li>
+              After you push a branch, a yellow banner appears above the list of
+              files. Click <strong>Compare &amp; pull request</strong> (top
+              right of screen). If you do not see the banner, click the green
+              button that says <strong>New pull request</strong>. This will open
+              up another page where you will choose what branches will be
+              compared.
+              <figure>
+                <img
+                  src="images/after-commit-pr-start.png"
+                  alt="GitHub repository showing a branch successfully pushed, with the option to create a Pull Request by selecting Compare and Pull Request."
+                />
+                <figcaption>
+                  Figure 2: An example of opening a Pull Request from GitHub
+                  after committing.
+                </figcaption>
+              </figure>
+            </li>
+
+            <li>
+              Check the two branch menus. <strong>base</strong> is where your
+              changes will go, like <code>main</code> or <code>develop</code>.
+              <strong>compare</strong> is your new branch, like
+              <code>feature-login</code>. The base branch you choose will
+              determine where your new code goes. Make sure it is in alignment
+              with your team rules.
+              <figure>
+                <img
+                  src="images/pr-start.png"
+                  alt="GitHub Pull Request creation page comparing the production branch with a new branch."
+                />
+                <figcaption>
+                  Figure 3: An example of a blank Pull Request.
+                </figcaption>
+              </figure>
+            </li>
+
+            <li>
+              Type a title and a description. In a PR you will want to add a few
+              things. This includes what changed in the code you are updating,
+              why you made the changes, how to test it, and any other note the
+              reviewer needs to know before looking at your code.
+              <figure>
+                <img
+                  src="images/pr-example.png"
+                  alt="GitHub Pull Request #76 showing what changed, why it changed and how to test."
+                />
+                <figcaption>
+                  Figure 4: An example of a filled out Pull Request.
+                </figcaption>
+              </figure>
+            </li>
+
+            <li>
+              GitHub allows you to add tracking items to each PR. This includes
+              who is reviewing it, any labels (short tags like bug or
+              documentation), the project this is under, and any milestone this
+              belongs to. Any changes are logged by GitHub automatically under
+              the conversation section of the PR. Update these accordingly. (See
+              the right side of the image above.)
+            </li>
+            <li>
+              Once you have added all the details, click
+              <strong>Create pull request</strong>.
+            </li>
+          </ol>
+          <p class="note">
+            Note: To open it as a draft instead, click the arrow next to the
+            button, choose <strong>Create draft pull request</strong>, then
+            click <strong>Draft pull request</strong>.
+          </p>
+
+          <!-- Step 7: Get a review -->
+          <h3 id="step-7">Step 7: Get a review</h3>
+          <p>
+            A teammate reads your changes and provides feedback as needed. These
+            steps are for the reviewer. If you are reviewing someone else's
+            code, use these steps too.
+          </p>
+          <h4>On the GitHub website</h4>
+          <ol>
+            <li>
+              Open the repository and click the
+              <strong>Pull requests</strong> tab. Click the Pull Request you
+              want to review.
+            </li>
+            <li>Review the information provided in the PR description.</li>
+            <li>
+              Click the <strong>Files changed</strong> tab. It shows every line
+              that was changed.
+              <figure>
+                <img
+                  src="images/pr-file-changes.png"
+                  alt="GitHub a Pull Request showing the Files Changed view. The code comparison highlights the changes, those removed and those added. "
+                />
+                <figcaption>
+                  Figure 2: Files changed on a Pull Request, those removed (red)
+                  and those added (green).
+                </figcaption>
+              </figure>
+            </li>
+
+            <li>Review the code.</li>
+            <li>
+              To comment on one line, hover over it and click the blue comment
+              icon. It looks like a plus sign. Type your comment and click
+              <strong>Start a review</strong>. You can add as many comments as
+              you like.
+              <figure>
+                <img
+                  src="images/pr-file-change-comments.png"
+                  alt="GitHub pull request showing the Files Changed tab. The code comparison displays and a blank comment editor is open beneath the code, allowing reviewers to leave feedback on a specific line."
+                />
+                <figcaption>
+                  Figure 2: Files changed on a Pull Request, those removed (red)
+                  and those added (green) with blank comment.
+                </figcaption>
+              </figure>
+            </li>
+
+            <li>
+              When you are done, click <strong>Submit Review</strong> at the top
+              right of the page. Write a short summary of your feedback.
+            </li>
+
+            <li>
+              Choose <strong>Comment</strong> for general feedback, or
+              <strong>Request changes</strong> if something must be fixed before
+              merging. (Step 9 covers <strong>Approve</strong>.) Then click
+              <strong>Submit review</strong>.
+              <figure>
+                <img
+                  src="images/pr-review.png"
+                  alt="GitHub's Finish Your Review window, displaying a comment editor and three review options: Comment, Approve, and Request changes. Each option includes a brief explanation of the type of feedback being submitted. Cancel and Submit review buttons appear at the bottom of the window."
+                />
+                <figcaption>
+                  Figure 2: Completing a Pull Request review.
+                </figcaption>
+              </figure>
+            </li>
+          </ol>
+
+          <!-- Step 8: Fix any problems -->
+          <h3 id="step-8">Step 8: Fix any problems</h3>
+          <p>
+            If the reviewer asks for changes, fix the code on the same branch.
+            You do not need to open a new Pull Request.
+          </p>
+          <h4>On the GitHub website</h4>
+          <ol>
+            <li>
+              Open your Pull Request on GitHub. Read the reviewer's comments on
+              the <strong>Conversation</strong> tab and the
+              <strong>Files changed</strong> tab.
+            </li>
+            <li>
+              Fix the code on your computer in VS Code. Then run the three Git
+              commands. These are the same commands from Steps 4 and 5.
+              <pre><code>git add .
+git commit -m "Add label to button"
+git push</code></pre>
+              <p>
+                <code>git push</code> does not need <code>-u origin</code> this
+                time, because the branch is already linked.
+              </p>
+            </li>
+            <li>
+              Refresh the Pull Request page. Your new commit shows up, and the
+              Pull Request updates by itself.
+            </li>
+            <li>
+              Reply to each comment to say what you did. When a comment is
+              fixed, you can click <strong>Resolve conversation</strong>.
+            </li>
+          </ol>
+          <p>If your first review has no problems, skip this step.</p>
+
+          <!-- Step 9: Get approval -->
+          <h3 id="step-9">Step 9: Get approval</h3>
+          <p>
+            When the changes look good, the reviewer approves the Pull Request.
+          </p>
+          <p class="note">
+            <strong>Note:</strong> You cannot approve your own Pull Request.
+          </p>
+          <h4>On the GitHub website</h4>
+          <ol>
+            <li>
+              Open the Pull Request and click the
+              <strong>Files changed</strong> tab.
+            </li>
+            <li>Click <strong>Review changes</strong>.</li>
+            <li>Choose <strong>Approve</strong>. Type a meaningful message.</li>
+            <li>Click <strong>Submit review</strong>.</li>
+          </ol>
+
+          <!-- Step 10: Merge -->
+          <h3 id="step-10">Step 10: Merge</h3>
+          <p>
+            Merge adds your finished work to <code>main</code> or your team
+            approved branch. This step might be completed by the reviewer.
+          </p>
+          <h4>On the GitHub website</h4>
+          <ol>
+            <li>
+              Open the Pull Request and scroll to the bottom of the
+              <strong>Conversation</strong> tab.
+            </li>
+            <li>
+              Choose how to merge. Click <strong>Merge pull request</strong> to
+              keep every commit. Or click the arrow next to the button and
+              choose <strong>Squash and merge</strong> (one combined commit) or
+              <strong>Rebase and merge</strong>.
+            </li>
+            <li>
+              If it asks for a commit message, type one or keep the default.
+            </li>
+            <li>
+              Click the confirm button. It says <strong>Confirm merge</strong>,
+              <strong>Confirm squash and merge</strong>, or
+              <strong>Confirm rebase and merge</strong>, depending on your
+              choice.
+            </li>
+            <li>
+              When it finishes, click <strong>Delete branch</strong>. You do not
+              need the branch anymore.
+            </li>
+          </ol>
+          <p>
+            Your repository may only allow some of the merge methods, so you may
+            not see all three. Follow the directions of your team.
+          </p>
+          <p>
+            Then get ready for the next task by running
+            <code>git switch main</code> and <code>git pull</code>. That takes
+            you back to Step 1.
+          </p>
+
+          <!-- When something goes wrong -->
+          <h3 id="troubleshooting">When something goes wrong</h3>
+
+          <!-- Merge conflicts -->
+          <h4>Merge conflicts</h4>
+          <p>
+            A merge conflict happens when you and a teammate change the same
+            lines in a file. Git cannot guess which change to keep, so it stops
+            and asks you. You usually see it after <code>git pull</code>, or
+            when a Pull Request says it has conflicts. Git prints a message like
+            this:
+          </p>
+          <pre><code>CONFLICT (content): Merge conflict in index.html</code></pre>
+          <ol>
+            <li>
+              Run <code>git status</code>. Files listed as "both modified" have
+              a conflict.
+            </li>
+            <li>
+              Open one of those files. Git marked the problem area like this:
+              <pre><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+your version of the lines
+=======
+the other version of the lines
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; branch-name</code></pre>
+            </li>
+            <li>
+              Decide what the final code should be. Keep one version, or mix
+              both. Then delete the three marker lines.
+            </li>
+            <li>
+              Save the file and run <code>git add</code> with the file name.
+            </li>
+            <li>
+              Run <code>git commit --no-edit</code> to finish the merge, then
+              run <code>git push</code>.
+            </li>
+          </ol>
+          <p>
+            Visual Studio Code shows buttons above each conflict, like Accept
+            Current Change and Accept Incoming Change. On GitHub, a Pull Request
+            with simple conflicts shows a Resolve conflicts button. If you get
+            stuck, <code>git merge --abort</code> cancels the merge and puts
+            everything back how it was.
+          </p>
+
+          <!-- Your push was rejected -->
+          <h4>Your push was rejected</h4>
+          <p>
+            A message with the words "rejected" and "fetch first" means someone
+            added new commits to the branch on GitHub. Get them first, review
+            the changes if needed and then push again.
+          </p>
+          <pre><code>git pull
+git push</code></pre>
+
+          <!-- Your push to main is blocked -->
+          <h4>Your push to main is blocked</h4>
+          <p>
+            If you see "Protected branch update failed", you tried to push to
+            <code>main</code> and it has protections added. Make a new branch
+            with <code>git switch -c your-branch-name</code>. Any commits you
+            already made come with you. Then push that branch and open a Pull
+            Request.
+          </p>
+
+          <!-- The CLI says you are not logged in -->
+          <h4>The CLI says you are not logged in</h4>
+          <p>
+            Run <code>gh auth login</code> and follow the questions. Check the
+            result with <code>gh auth status</code>.
+          </p>
+
+          <!-- Command not found -->
+          <h4>Command not found</h4>
+          <p>
+            If your terminal says "gh: command not found", close the terminal
+            and open a new one. If it still fails, run the install command
+            again, then check that it worked with <code>gh --version</code>.
+            Also check that you typed the command correctly.
+          </p>
+
+          <!-- No commits between main and your branch -->
+          <h4>No commits between main and your branch</h4>
+          <p>
+            GitHub will not open a Pull Request that has no changes. Make sure
+            you committed (Step 4) and pushed (Step 5) on your branch. Run
+            <code>git log --oneline</code> to see your commits and
+            <code>git branch</code> to see which branch you are on.
+          </p>
+        </section>
+
+        <!-- Pros and Cons -->
+        <section id="pros-and-cons">
+          <h2>Pros and Cons</h2>
+          <div class="pros-cons">
+            <div class="card">
+              <h3>Pros</h3>
+              <ul>
+                <li>
+                  You can stay in the terminal and not switch to the browser.
+                </li>
+                <li>Commands are fast, and you can reuse them.</li>
+                <li>
+                  The steps are the same every time, so the team stays
+                  consistent.
+                </li>
+                <li>
+                  Pull Requests and reviews protect the production branch. A
+                  teammate can catch bugs before they reach the shared code, and
+                  you learn from their feedback.
+                </li>
+                <li>
+                  There is a record. A Pull Request keeps the reason for a
+                  change, the discussion and who approved it.
+                </li>
+                <li>
+                  It is free and works the same on Windows, macOS and Linux.
+                </li>
+                <li>
+                  It can check out a teammate's work with one command. For
+                  example, <code>gh pr checkout 56</code>.
+                </li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Cons</h3>
+              <ul>
+                <li>The commands take time to learn.</li>
+                <li>
+                  You need both Git and the CLI, which can confuse beginners.
+                </li>
+                <li>
+                  It is easy to run the wrong command. For example,
+                  <code>gh pr merge</code> or
+                  <code>--delete-branch</code> changes the shared repository
+                  right away. Protections need to be in place.
+                </li>
+                <li>
+                  Reading changes is harder in a terminal. It is harder to see
+                  long diffs, images or comment threads there than on the
+                  website.
+                </li>
+                <li>
+                  Team rules change the steps. Protected branches, required
+                  checks and limited merge methods can block you with errors
+                  that are hard to understand at first.
+                </li>
+                <li>
+                  It does not remove merge conflicts. You still have to fix them
+                  by hand.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Other ways to do the same work    -->
+          <h3 id="other-ways">Other ways to do the same work</h3>
+          <p>
+            The GitHub CLI and GitHub website are not the only way. The workflow
+            stays the same. Only the tool changes.
+          </p>
+          <ul>
+            <li>
+              <strong>GitHub Desktop:</strong> a free app with buttons for
+              branches, commits, and pushes.
+            </li>
+            <li>
+              <strong>Your editor:</strong> Visual Studio Code has a Source
+              Control panel for commit and push.
+            </li>
+          </ul>
+        </section>
+
+        <!-- Resources and tips -->
+        <section id="resources-and-tips">
+          <h2>Resources and tips</h2>
+          <h3 id="helpful-websites">Helpful websites / Sources</h3>
+          <ul>
+            <li>
+              <a
+                href="https://docs.github.com/en/get-started/using-github/github-flow"
+                >GitHub flow guide</a
+              >: explains the branch, pull request, and merge process that this
+              page follows.
+            </li>
+            <li>
+              <a
+                href="https://docs.github.com/en/get-started/start-your-journey/hello-world"
+                >Hello World quickstart</a
+              >: walks you through making your first repository, branch, and
+              Pull Request on GitHub.
+            </li>
+            <li>
+              <a href="https://cli.github.com/manual/gh_pr"
+                >GitHub CLI manual for gh pr</a
+              >: lists every <code>gh pr</code> command and option.
+            </li>
+            <li>
+              <a href="https://cli.github.com/manual/gh_auth_login"
+                >GitHub CLI manual for gh auth login</a
+              >: describes the login options in detail.
+            </li>
+            <li>
+              <a href="https://git-scm.com/cheat-sheet">Git cheat sheet</a>:
+              shows the most common Git commands on one page.
+            </li>
+          </ul>
+
+          <!-- Tips for a classmate< -->
+          <h3 id="tips">Tips for a classmate</h3>
+          <ul>
+            <li>
+              Practice in a new empty repository first, so mistakes are safe.
+            </li>
+            <li>
+              Run <code>git status</code> often. It tells you what state your
+              work is in.
+            </li>
+            <li>
+              Use <code>gh pr create --fill</code> to fill in the title and body
+              from your commit messages.
+            </li>
+            <li>
+              Run <code>gh --help</code> to see all the commands, or
+              <code>gh pr --help</code> for Pull Request commands.
+            </li>
+            <li>Always pull before you make a new branch.</li>
+            <li>
+              Read error messages slowly. They usually say how to fix the
+              problem.
+            </li>
+          </ul>
+        </section>
+      </main>
+    </div>
+    <footer class="site-footer">
+      <p>Created: 11/21/2026. Owner: Nikole Dixon</p>
+      <p>Made for a web development class at Bellevue College (DEV289).</p>
+      <p>Based on the helpful websites / sources listed above.</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,499 @@
+/* Colors and sizes used throughout the page */
+:root {
+  --prime: #00805e;
+  --text: #1f3328;
+  --muted: #526d5d;
+  --important: #800000;
+  --importantlight: #ffefef;
+  --link: #087d48;
+  --light: #f0f8f5;
+  --border: #d5e5de;
+  --gap: 1rem;
+}
+
+/* Include padding and border in every element's width */
+* {
+  box-sizing: border-box;
+}
+
+/* Page-wide text style: font, line spacing, white background */
+body {
+  margin: 0;
+  font-family: Roboto, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: #ffffff;
+}
+
+/* Skip link: hidden off screen until a keyboard user tabs to it */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  padding: 0.5rem 1rem;
+  background-color: #ffffff;
+  color: var(--prime);
+}
+
+/* Show the skip link when it receives keyboard focus */
+.skip-link:focus {
+  left: 0;
+  z-index: 10;
+}
+
+/* Header */
+.site-header {
+  padding: 1.5rem var(--gap);
+  background-color: var(--prime);
+  color: #ffffff;
+}
+
+/* Title */
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+/* Wrapper for the nav and the main content */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Navigation box */
+.site-nav {
+  padding: 0.75rem var(--gap);
+  background-color: var(--light);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Nav list */
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Hamburger menu */
+.menu-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+
+/* Hamburger button for phones */
+.menu-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Middle line of the hamburger icon */
+.bars {
+  position: relative;
+  display: block;
+  width: 22px;
+  height: 3px;
+  background-color: var(--prime);
+  border-radius: 2px;
+  transition: background-color 0.2s;
+}
+
+/* Top and bottom lines of the hamburger icon */
+.bars::before,
+.bars::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 22px;
+  height: 3px;
+  background-color: var(--prime);
+  border-radius: 2px;
+  transition:
+    transform 0.2s,
+    top 0.2s;
+}
+
+/* Top line sits above the middle line */
+.bars::before {
+  top: -7px;
+}
+
+/* Bottom line sits below the middle line */
+.bars::after {
+  top: 7px;
+}
+
+/* When the menu is open, hide the middle line so the icon turns into an X */
+.menu-toggle:checked + .menu-button .bars {
+  background-color: transparent;
+}
+
+/* When the menu is open, tilt the top line down to make half of the X */
+.menu-toggle:checked + .menu-button .bars::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+/* When the menu is open, tilt the bottom line up to make the other half of the X */
+.menu-toggle:checked + .menu-button .bars::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+/* Show a clear outline around the button when a keyboard user tabs to it */
+.menu-toggle:focus-visible + .menu-button {
+  outline: 3px solid var(--prime);
+  outline-offset: 2px;
+}
+
+/* On phones the menu list is hidden and stacks in one column when it is shown */
+.site-nav > ul {
+  display: none;
+  flex-direction: column;
+  margin-top: 0.5rem;
+}
+
+/* Show the menu list when the hamburger button has been tapped */
+.menu-toggle:checked ~ ul {
+  display: flex;
+}
+
+/* Nav links: big enough to tap */
+.site-nav a {
+  display: inline-block;
+  padding: 0.5rem 0;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Remove the extra space the general li rule */
+.site-nav li {
+  margin-bottom: 0;
+}
+
+/* Opens and closes a sub-menu */
+.site-nav summary {
+  padding: 0.5rem 0;
+  font-weight: 600;
+  color: var(--link);
+  cursor: pointer;
+}
+
+/* Underline the summary row on hover and keyboard focus */
+.site-nav summary:hover,
+.site-nav summary:focus {
+  text-decoration: underline;
+}
+
+/* Sub-menu list: stacked links, indented, with a thin line on the left */
+.site-nav .subnav {
+  flex-direction: column;
+  gap: 0;
+  margin: 0 0 0.5rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--border);
+}
+
+/* Sub-menu links: smaller and lighter than the main links */
+.site-nav .subnav a {
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+/* Underline nav links on hover and keyboard focus */
+.site-nav a:hover,
+.site-nav a:focus {
+  text-decoration: underline;
+}
+
+/* Main content area */
+main {
+  min-width: 0;
+  padding: var(--gap);
+}
+
+/* Each of the five sections gets space below it and a line above it */
+section {
+  margin-bottom: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+/* The first section does not need a line above it */
+section:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* Section titles */
+h2 {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  color: var(--prime);
+}
+
+/* Sub-section titles */
+h3 {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: var(--prime);
+}
+
+/* Lowest level titles */
+h4 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+
+/* Paragraph spacing */
+p {
+  margin: 0 0 1rem;
+}
+
+/* Adds space around the process overview code */
+.indent {
+  margin: 20px;
+}
+
+/* Lists get a more room below and a left margin for the bullets or numbers */
+ul,
+ol {
+  margin: 0 0 1rem;
+  padding-left: 1.5rem;
+}
+
+/* Space between list items */
+li {
+  margin-bottom: 0.2rem;
+}
+
+/* Links: green */
+a {
+  color: var(--link);
+}
+
+/* Short bold label that sits above a command */
+.label {
+  margin-bottom: 0.25rem;
+}
+
+/* Notes with a green bar on the left */
+.note {
+  padding: 0.75rem 1rem;
+  background-color: var(--light);
+  border-left: 4px solid var(--prime);
+  border-radius: 8px;
+}
+
+/* Important notes with a red bar on the left */
+.important {
+  padding: 0.75rem 1rem;
+  background-color: var(--importantlight);
+  border-left: 4px solid var(--important);
+  border-radius: 8px;
+}
+
+/* Inline and block code style */
+code {
+  color: #00805e;
+  background-color: #dffef6;
+  border: 1px solid #00805e;
+  border-radius: 8px;
+  padding: 2px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Code blocks wrap long lines */
+pre {
+  margin: 0 0 1rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Code inside a block fills the width and gets extra padding */
+pre code {
+  display: block;
+  padding: 0.75rem;
+  font-size: 0.9rem;
+}
+
+/* Figures get space */
+figure {
+  margin: 1.5rem 0;
+}
+
+/* Images shrink and are responsive */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Caption under each image */
+figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* Pros and Cons wrapper */
+.pros-cons {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+  margin-bottom: 1rem;
+}
+
+/* pros or cons cards */
+.card {
+  padding: 0 var(--gap);
+  background-color: var(--light);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+/* Pros and Cons inside the cards */
+.card h3 {
+  margin-top: 1rem;
+}
+
+/* Footer */
+.site-footer {
+  padding: 1rem var(--gap);
+  background-color: var(--light);
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+/* Remove the extra space under the last line in the footer */
+.site-footer p {
+  margin: 0;
+}
+
+/* MOBILE (375px and up) */
+@media (min-width: 375px) {
+  /* Slightly larger page title */
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  /* More space around the main content */
+  main {
+    padding: 1rem;
+  }
+}
+
+/* TABLET (768px and up): wider text, two column Pros and Cons */
+@media (min-width: 768px) {
+  /* Hamburger button not displayed for tablets and bigger */
+  .menu-button,
+  .menu-toggle {
+    display: none;
+  }
+
+  /* Full Menu is always visible on tablets and bigger */
+  .site-nav > ul {
+    display: flex;
+    flex-direction: row;
+    margin-top: 0;
+  }
+
+  /* Header padding on tablets */
+  .site-header {
+    padding: 1rem 1rem;
+  }
+
+  /* Larger title */
+  h1 {
+    font-size: 2rem;
+  }
+
+  /* Nav padding on tablets */
+  .site-nav {
+    padding: 1rem 1rem;
+  }
+
+  /* More space around the main content */
+  main {
+    padding: 2rem;
+  }
+
+  /* Larger section titles */
+  h2 {
+    font-size: 1.75rem;
+  }
+
+  /* Pros and Cons are side by side */
+  .pros-cons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* DESKTOP (1024px and up): nav sits beside the content */
+@media (min-width: 1024px) {
+  /* A fixed nav column */
+  .layout {
+    grid-template-columns: 240px minmax(0, 1fr);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* Nav is sticky */
+  .site-nav {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    max-height: 100vh;
+    overflow-y: auto;
+    padding: 1rem 1.5rem;
+    border-bottom: 0;
+    border-right: 1px solid var(--border);
+  }
+
+  /* Nav links stack in a vertical list */
+  .site-nav ul {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  /* Lines spacing increase */
+  main {
+    max-width: 52rem;
+    padding: 2rem 3rem;
+  }
+
+  /* Header padding */
+  .site-header {
+    padding: 1rem 1rem;
+  }
+}
+
+.back-link {
+  position: fixed;
+  right: 8px;
+  top: 8px;
+  z-index: 1000;
+  color: #ffffff;
+  background: #14352a;
+  border-radius: 11px;
+  padding: 8px 12px;
+  text-decoration: none;
+  font-family: 'Calibri', sans-serif;
+}

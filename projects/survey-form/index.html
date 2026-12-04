@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Chilanka&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+    <title>The Legend of Zelda Survey</title>
+  </head>
+  <body>
+    <header>
+      <a class="back-link" href="../../index.html">◀ Back to my portfolio</a>
+      <h1 id="title">The Legend of Zelda Survey</h1>
+    </header>
+    <main>
+      <p id="description">We hope you enjoyed the The Legend of Zelda games! Please provide your feedback.</p>
+      <div class="container">
+      <img src="https://images.pexels.com/photos/39422141/pexels-photo-39422141.jpeg" lt="Cosplay of Link in the woods" width="300"></img>
+      <form id="survey-form">
+        <fieldset>
+          <legend>Personal Information</legend>
+            <label id="name-label" for="name">Name: </label>
+            <input 
+              id="name" 
+              type="text"
+              name="name"
+              placeholder="Add your name." 
+              required>
+
+              <label id="email-label" for="email">Email: </label>
+            <input 
+              id="email" 
+              type="email" 
+              name="email"
+              placeholder="zelda@hyrule.com" 
+              required>          
+
+            <label id="number-label" for="number">Age: </label>
+            <input 
+              id="number" 
+              type="number"
+              name="number"
+              min="16" 
+              max="100" 
+              placeholder="Add how old you are.">
+        </fieldset>
+
+        <fieldset>
+          <legend>Favorite Character</legend>
+          <label for="character">Who is your favorite character?</label>
+          <select name="character" id="dropdown">
+            <option selected value="zelda">Zelda</option>
+            <option value="link">Link</option>
+            <option value="ganondorf">Ganondorf</option>
+            <option value="tingle">Tingle</option>
+          </select>
+        </fieldset>
+        <fieldset>
+          <legend>Was the last game you played Tears of the Kingdom?</legend>
+          <input 
+            id="yes-option" 
+            type="radio" 
+            name="totk-last" 
+            value="yes" 
+          />
+          <label for="yes-option">Yes</label>
+          <input 
+            id="no-option" 
+            type="radio" 
+            name="totk-last"
+            value="no"
+          />
+          <label for="no-option">No</label>
+        </fieldset>
+        <fieldset>
+          <legend>
+            Which weapons do you use the most? (Check all that apply)
+          </legend>
+          <input
+            checked
+            type="checkbox" 
+            name="choice" 
+            id="master-sword" 
+            value="master-sword"
+          />
+          <label for="master-sword">Master Sword</label>
+          <input
+            type="checkbox"
+            name="choice"
+            id="hook-shot"
+            value="hook-shot"
+          />
+          <label for="hook-shot">Hook shot</label>  
+          <input
+            type="checkbox"
+            name="choice"
+            id="boomerang"
+            value="boomerang"
+          />
+          <label for="boomerang">Boomerang</label>  
+          <input
+            type="checkbox"
+            name="choice"
+            id="sling-shot"
+            value="sling-shot"
+          />
+          <label for="sling-shot">Sling shot</label>  
+        </fieldset>
+        <section>
+          <label for="likes">What do you like about The Legend of Zelda?</label>
+          <textarea cols="42" rows="5" name="likes" id="likes"></textarea>
+        </section>
+        <button id="submit" type="submit">Submit</button>
+      </form>
+    </div>
+      <footer>
+        <p>Created by: Nikole Dixon</p>
+        <p>Class: Fall 2026 DEV 289</p>
+        <p>Date Created: 10/4/2026</p>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,69 @@
+body {
+  font-family: 'Edu QLD Hand';
+  font-style: normal;
+  color: teal;
+  background-color: rgb(216, 241, 241);
+  max-width: 500px;
+  margin: auto;
+  text-align: center;
+}
+
+h1 {
+  font-family: 'Staatliches', sans-serif;
+  font-style: normal;
+}
+
+iframe {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+  border: 0;
+}
+
+section {
+  padding: 10px;
+  line-height: 80%;
+}
+
+p {
+  font-size: 12pt;
+}
+
+img {
+  border-radius: 10px;
+}
+
+a {
+  color: rgb(216, 241, 241);
+  background-color: rgb(72, 175, 175);
+  padding: 8px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+a:hover {
+  background-color: rgb(5, 71, 71);
+}
+
+footer {
+  font-family: 'Calibri', sans-serif;
+  font-style: normal;
+  color: white;
+  background-color: teal;
+  padding: 20px;
+}
+
+.back-link {
+  position: fixed;
+  right: 8px;
+  top: 8px;
+  z-index: 1000;
+  color: #ffffff;
+  background: #14352a;
+  border-radius: 11px;
+  padding: 8px 12px;
+  text-decoration: none;
+  font-family: 'Calibri', sans-serif;
+}

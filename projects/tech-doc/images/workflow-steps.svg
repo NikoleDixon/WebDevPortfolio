@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 360 648">
+  <!-- Generator: Adobe Illustrator 30.8.2, SVG Export Plug-In . SVG Version: 2.1.4 Build 7)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: #1a3a6b;
+      }
+
+      .st1 {
+        fill: #00805e;
+      }
+
+      .st2 {
+        font-family: Arial-BoldMT, Arial;
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .st2, .st3 {
+        fill: #fff;
+      }
+
+      .st2, .st4 {
+        isolation: isolate;
+      }
+
+      .st5 {
+        fill: none;
+        stroke: #52606d;
+        stroke-width: 2px;
+      }
+
+      .st4 {
+        fill: #1f2933;
+        font-family: ArialMT, Arial;
+        font-size: 14px;
+      }
+    </style>
+  </defs>
+  <rect class="st3" y=".88" width="360" height="643.12"/>
+  <rect class="st0" x="20" y="14.88" width="16" height="16" rx="3" ry="3"/>
+  <text class="st4" transform="translate(44 27.88)"><tspan x="0" y="0">Git</tspan></text>
+  <rect class="st1" x="100" y="14.88" width="16" height="16" rx="3" ry="3"/>
+  <text class="st4" transform="translate(124 27.88)"><tspan x="0" y="0">GitHub CLI (gh)</tspan></text>
+  <rect class="st0" x="40" y="50.88" width="280" height="42" rx="8" ry="8"/>
+  <text class="st2" transform="translate(153.49 77.88)"><tspan x="0" y="0">1. Pull</tspan></text>
+  <path class="st5" d="M180,92.88v16M174,102.88l6,6,6-6"/>
+  <rect class="st0" x="40" y="110.88" width="280" height="42" rx="8" ry="8"/>
+  <text class="st2" transform="translate(138.99 137.88)"><tspan x="0" y="0">2. Branch</tspan></text>
+  <path class="st5" d="M180,152.88v16M174,162.88l6,6,6-6"/>
+  <rect class="st0" x="40" y="170.88" width="280" height="42" rx="8" ry="8"/>
+  <text class="st2" transform="translate(147.49 197.88)"><tspan x="0" y="0">3. Code</tspan></text>
+  <path class="st5" d="M180,212.88v16M174,222.88l6,6,6-6"/>
+  <rect class="st0" x="40" y="230.88" width="280" height="42" rx="8" ry="8"/>
+  <text class="st2" transform="translate(136.49 257.88)"><tspan x="0" y="0">4. Commit</tspan></text>
+  <path class="st5" d="M180,272.88v16M174,282.88l6,6,6-6"/>
+  <rect class="st0" x="40" y="290.88" width="280" height="42" rx="8" ry="8"/>
+  <text class="st2" transform="translate(147.99 317.88)"><tspan x="0" y="0">5. Push</tspan></text>
+  <path class="st5" d="M180,332.88v16M174,342.88l6,6,6-6"/>
+  <rect class="st1" x="40" y="350.88" width="280" height="42" rx="8" ry="8"/>
+  <text class="st2" transform="translate(85.98 377.88)"><tspan x="0" y="0">6. Open a pull request</tspan></text>
+  <path class="st5" d="M180,392.88v16M174,402.88l6,6,6-6"/>
+  <rect class="st1" x="40" y="410.88" width="280" height="42" rx="8" ry="8"/>
+  <text class="st2" transform="translate(116.96 437.88)"><tspan x="0" y="0">7. Get a review</tspan></text>
+  <path class="st5" d="M180,452.88v16M174,462.88l6,6,6-6"/>
+  <rect class="st1" x="40" y="470.88" width="280" height="42" rx="8" ry="8"/>
+  <text class="st2" transform="translate(95.97 497.88)"><tspan x="0" y="0">8. Fix any problems</tspan></text>
+  <path class="st5" d="M180,512.88v16M174,522.88l6,6,6-6"/>
+  <rect class="st1" x="40" y="530.88" width="280" height="42" rx="8" ry="8"/>
+  <text class="st2" transform="translate(114.98 557.88)"><tspan x="0" y="0">9. Get approval</tspan></text>
+  <path class="st5" d="M180,572.88v16M174,582.88l6,6,6-6"/>
+  <rect class="st1" x="40" y="590.88" width="280" height="42" rx="8" ry="8"/>
+  <text class="st2" transform="translate(138.48 617.88)"><tspan x="0" y="0">10. Merge</tspan></text>
+</svg>

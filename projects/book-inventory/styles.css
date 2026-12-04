@@ -1,0 +1,169 @@
+/* ROW STYILES from freecodecamp */
+/* applies to rows of books that Nikole has read - class="read" */
+/* tr[class="read"] {
+      background-image: linear-gradient(to top, #bafbe9, #cffff6);color: black;
+    } */
+
+/* applies to rows of books that Nikole wants to read - class="to-read"*/
+/* tr[class="to-read"] {
+      background-image: linear-gradient(to top, #bad8fb, #cfe5ff);color: black;
+    } */
+
+/* applies to rows of books that Nikole is reading - class="in-progress"*/
+/* tr[class="in-progress"] {
+      background-image: linear-gradient(to top, #fbf2ba, #fffbcf);color: black;
+    } */
+
+/* PAGE STYLING */
+body {
+  font-family: 'Gruppo', sans-serif;
+  font-size: smaller;
+  background-color: #107753;
+  color: white;
+}
+
+h1,
+h2 {
+  font-family: 'Cinzel Decorative', serif;
+}
+
+h2 {
+  font-size: 0.9rem;
+  padding-top: 10px;
+}
+
+p {
+  padding-left: 10px;
+}
+
+/* TABLE STYLING */
+/* removes the space between each of the cells for the whole table */
+table {
+  border-spacing: 0;
+  padding-left: 10px;
+}
+
+/* all text items in the table will be on the left handside and in the middle of the cell vertically*/
+td,
+th {
+  text-align: left;
+  vertical-align: middle;
+  padding: 5px;
+}
+
+/* adds a line under the headers of the table */
+th {
+  border-bottom: 1px solid black;
+  font-family: 'Cinzel Decorative', serif;
+}
+
+/* Zebra striping: even rows will be light gray*/
+tbody tr:nth-child(even) {
+  background-color: #174e3b;
+}
+
+/* Hover highlight (Zebra stripe) */
+tbody tr:hover {
+  background-color: #d5fff0;
+  background-image: none;
+  color: black;
+}
+
+/* SPAN STYLING */
+/* applies to all of the spans in the HTML */
+span {
+  display: inline-block;
+}
+
+/* STATUS STYLE */
+/* applies "To Read" books under status*/
+tr[class='to-read'] span[class='status'] {
+  border: 1px solid blue;
+  background-image: linear-gradient(to top, #3232ff, #6666f6);
+  color: white;
+  border-radius: 20px;
+}
+
+/* applies "Read" books under status*/
+tr[class='read'] span[class='status'] {
+  border: 1px solid #084530;
+  background-image: linear-gradient(to top, #107753, #47ad89);
+  color: white;
+  border-radius: 20px;
+}
+
+/* applies "In Progress" books under status*/
+tr[class='in-progress'] span[class='status'] {
+  border: 1px solid orange;
+  background-image: linear-gradient(to top, #ffd932, #fff09b);
+  color: black;
+  border-radius: 20px;
+}
+
+/* STATUS and RATING STYLING */
+/* applies to the status and rate columns*/
+span[class='status'],
+span[class^='rate'] {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 25px;
+  width: 75px;
+  padding: 5px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* RATING STYLING */
+/* applies to each circle in the rating column - if unfilled it stays white */
+span[class^='rate'] > span {
+  border: 1px solid black;
+  border-radius: 20px;
+  margin: 2px;
+  height: 20px;
+  width: 20px;
+  background-color: white;
+}
+
+/* Rating of one: applies to each circle in the rating column with one rating */
+span[class~='one'] span:first-child {
+  background-image: linear-gradient(to bottom, #ffda1f, #ffed94);
+}
+
+/* Rating of two: applies to each circle in the rating column with two rating */
+span[class~='two'] span:nth-child(-n + 2) {
+  background-image: linear-gradient(to right, #ffd70e, #ffea84);
+}
+
+/* Rating of three: applies to each circle in the rating colsumn with three rating */
+span[class~='three'] span {
+  background-image: linear-gradient(to left, #ffd500, #ffe97b);
+}
+
+/* caption is moved to the bottom and on the left of the table */
+caption {
+  text-align: left;
+  caption-side: bottom;
+  padding-left: 10px;
+}
+
+/* FOOTER STYLING */
+/* applies on to the footer collapises the data to be smaller then the rest */
+footer {
+  padding: 10px;
+  line-height: 4px;
+  font-size: small;
+}
+
+.back-link {
+  position: fixed;
+  right: 8px;
+  top: 8px;
+  z-index: 1000;
+  color: #ffffff;
+  background: #14352a;
+  border-radius: 11px;
+  padding: 8px 12px;
+  text-decoration: none;
+  font-family: 'Calibri', sans-serif;
+}
